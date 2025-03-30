@@ -1,0 +1,30 @@
+# Ignorer l'environnement virtuel
+coap-env/
+coap-env/*
+
+# Ignorer les fichiers Python compilés
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignorer les fichiers de logs et temporaires
+*.log
+*.tmp
+*.swp
+
+# Ignorer les fichiers de l'éditeur
+.vscode/
+.idea/
+*.sublime-workspace
+
+# Ignorer les fichiers spécifiques à Windows
+Thumbs.db
+Desktop.ini
+
+# Ignorer les fichiers spécifiques à macOS
+.DS_Store
+
+# Ignorer les fichiers de dépendances Python générés
+pip-log.txt
+pip-delete-this-directory.txt
