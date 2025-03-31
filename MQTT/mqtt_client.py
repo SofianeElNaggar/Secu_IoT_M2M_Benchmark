@@ -4,36 +4,50 @@ import statistics
 import psutil
 
 # Configuration du broker MQTT
-BROKER = "192.168.2.181"  # Remplace par l'adresse IP du Raspberry Pi
+BROKER = "192.168.2.181"  # Remplace par l'IP du Raspberry Pi
 PORT = 1883
 TOPIC = "test/mqtt"
 CLIENT_ID = "mqtt_benchmark_tester"
 
-# Variables de test
+# Variables pour les statistiques
 latency_times = []
-message_count = 50
+message_count = 100  # Nombre de messages à envoyer
 cpu_usage = []
 ram_usage = []
-data_transmitted = 0
+data_transmitted = 0  # Pour calculer le débit
 
+
+# Callback lors de la connexion au broker
 def on_connect(client, userdata, flags, rc):
     if rc == 0:
         print("[MQTT] Connecté au broker")
         client.subscribe(TOPIC)
+        print(f"[MQTT] Abonné au topic : {TOPIC}")
     else:
-        print(f"[MQTT] Échec de connexion avec le code {rc}")
+        print(f"[MQTT] Erreur de connexion : {rc}")
 
+
+# Callback lors de la réception d'un message
 def on_message(client, userdata, msg):
     global data_transmitted
     receive_time = time.time()
-    send_time = float(msg.payload.decode().split("|")[1])
+
+    try:
+        send_time = float(msg.payload.decode().split("|")[1])
+    except ValueError:
+        print("[MQTT] Erreur lors du parsing du message")
+        return
+
     latency = receive_time - send_time
     latency_times.append(latency)
     data_transmitted += len(msg.payload)
-    print(f"[MQTT] Message reçu avec une latence de {latency:.6f} sec")
+
+    print(f"[MQTT] Message reçu : {msg.payload.decode()}")
+    print(f"[MQTT] Latence = {latency:.6f} sec")
+
 
 # Création du client MQTT
-client = mqtt.Client(client_id=CLIENT_ID)
+client = mqtt.Client(CLIENT_ID)
 client.on_connect = on_connect
 client.on_message = on_message
 
@@ -42,19 +56,22 @@ print("[MQTT] Connexion en cours...")
 client.connect(BROKER, PORT, 60)
 client.loop_start()
 
-time.sleep(2)  # Attente de la connexion
+time.sleep(2)  # Attente de connexion
 
-# Envoi des messages et mesure de performance
-print(f"[MQTT] Test d'envoi de {message_count} messages...")
+# Test de latence et consommation CPU/RAM
+print(f"[MQTT] Envoi de {message_count} messages...")
 for i in range(message_count):
     cpu_usage.append(psutil.cpu_percent())
     ram_usage.append(psutil.virtual_memory().percent)
     send_time = time.time()
     message = f"Test message {i}|{send_time}"
-    client.publish(TOPIC, message)
-    time.sleep(0.5)  # Intervalle entre les messages
 
-# Attente des messages reçus
+    client.publish(TOPIC, message)
+    print(f"[MQTT] Message envoyé : {message}")
+
+    time.sleep(0.5)  # Pause entre les messages
+
+# Attente des messages reçus avant d'arrêter
 time.sleep(5)
 
 # Arrêter le client MQTT
