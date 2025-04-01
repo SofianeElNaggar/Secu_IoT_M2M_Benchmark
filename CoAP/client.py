@@ -1,17 +1,42 @@
 import asyncio
 import time
+import statistics
+import psutil
 from aiocoap import *
 
-async def main():
-    start_time = time.time()
+NUM_REQUESTS = 10000  # Nombre de requêtes à envoyer
+SERVER_URI = "coap://192.168.2.181/test"
 
+async def benchmark_client():
     protocol = await Context.create_client_context()
-    request = Message(code=GET, uri="coap://192.168.2.181/") 
+    latencies = []
+    start_time = time.time()
+    cpu_start = psutil.cpu_percent(interval=None)  # Mesure CPU au début
+    mem_start = psutil.virtual_memory().used  # RAM utilisée au début
 
-    response = await protocol.request(request).response
+    for i in range(NUM_REQUESTS):
+        req_start = time.time()
+        request = Message(code=GET, uri=SERVER_URI)
 
-    end_time = time.time()
-    print(f"Réponse: {response.payload.decode()}")
-    print(f"Temps de réponse: {end_time - start_time:.6f} sec")
+        try:
+            response = await protocol.request(request).response
+            req_end = time.time()
+            latencies.append(req_end - req_start)
 
-asyncio.run(main())
+            print(f"Réponse {i+1}/{NUM_REQUESTS}: {response.payload.decode()} (Latence: {latencies[-1]:.6f} sec)")
+        except Exception as e:
+            print(f"Erreur lors de la requête {i+1}: {e}")
+
+    total_time = time.time() - start_time
+    cpu_end = psutil.cpu_percent(interval=None)
+    mem_end = psutil.virtual_memory().used
+
+    print("\n--- Résumé Benchmark ---")
+    print(f"Total temps d'exécution : {total_time:.6f} sec")
+    print(f"Latence moyenne : {statistics.mean(latencies):.6f} sec")
+    print(f"Latence max : {max(latencies):.6f} sec")
+    print(f"Latence min : {min(latencies):.6f} sec")
+    print(f"Utilisation CPU : {cpu_end - cpu_start:.2f}%")
+    print(f"Utilisation RAM : {(mem_end - mem_start) / 1024:.2f} KB")
+
+asyncio.run(benchmark_client())
