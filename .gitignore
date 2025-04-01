@@ -1,6 +1,9 @@
 # Ignorer l'environnement virtuel
 client-env/
 client-env/*
+rest-env/
+rest-env/*
+
 
 # Ignorer les fichiers Python compilés
 __pycache__/
