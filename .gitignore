@@ -1,6 +1,6 @@
 # Ignorer l'environnement virtuel
-coap-env/
-coap-env/*
+client-env/
+client-env/*
 
 # Ignorer les fichiers Python compilés
 __pycache__/
