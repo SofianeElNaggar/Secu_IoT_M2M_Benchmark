@@ -5,8 +5,10 @@ import psutil
 from aiocoap import *
 
 NUM_REQUESTS = 1
-SERVER_URI = "coaps://192.168.2.181/test"
+SERVER_URI = "coaps://192.168.2.181:5684/test"
 
+from aiocoap.credentials import CredentialsMap
+print("Credentials loaded:", CredentialsMap()._credentials)
 
 async def benchmark_client():
     protocol = await Context.create_client_context()
