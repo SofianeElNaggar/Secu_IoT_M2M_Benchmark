@@ -3,6 +3,8 @@ client-env/
 client-env/*
 rest-env/
 rest-env/*
+coap-env/
+coap-env/*
 
 # Ignorer les fichiers Python compilés
 __pycache__/
