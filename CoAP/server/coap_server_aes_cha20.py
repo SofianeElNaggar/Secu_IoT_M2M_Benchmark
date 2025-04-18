@@ -3,6 +3,7 @@ import threading
 import time
 import psutil
 import base64
+import os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from aiocoap import resource, Message, Context
 

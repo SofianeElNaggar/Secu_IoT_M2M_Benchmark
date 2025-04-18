@@ -14,9 +14,14 @@ SERVER_URI = "coap://192.168.2.181/test"
 KEY_AES = b'0123456789abcdef'  # 16 bytes
 NONCE_SIZE = 12
 
+
+def generate_nonce() -> bytes:
+    nonce = os.urandom(NONCE_SIZE + 5)  # on en génère un peu plus pour être sûr
+    return nonce[:NONCE_SIZE]  # on force à 12 octets pile
+
 def encrypt_message(plaintext: str) -> str:
     aesgcm = AESGCM(KEY_AES)
-    nonce = os.urandom(NONCE_SIZE)
+    nonce = generate_nonce()
     ciphertext = aesgcm.encrypt(nonce, plaintext.encode(), None)
     return base64.b64encode(nonce + ciphertext).decode()
 
