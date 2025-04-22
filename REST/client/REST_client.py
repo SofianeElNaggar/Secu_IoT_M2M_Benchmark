@@ -4,7 +4,7 @@ import psutil
 import requests
 
 NUM_REQUESTS = 10000
-SERVER_URL = "http://192.168.2.181:8000/test"
+SERVER_URL = "https://192.168.2.182:8000/test"
 
 def benchmark_client():
     latencies = []

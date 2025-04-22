@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from aiocoap import *
 
 NUM_REQUESTS = 10000
-SERVER_URI = "coap://192.168.2.181/test"
+SERVER_URI = "coap://192.168.2.182/test"
 
 # AES parameters
 KEY_AES = b'0123456789abcdef'  # 16 bytes

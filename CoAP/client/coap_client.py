@@ -5,7 +5,7 @@ import psutil
 from aiocoap import *
 
 NUM_REQUESTS = 10000  # Nombre de requêtes à envoyer
-SERVER_URI = "coap://192.168.2.181/test"
+SERVER_URI = "coap://192.168.2.182/test"
 
 async def benchmark_client():
     protocol = await Context.create_client_context()

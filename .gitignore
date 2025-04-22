@@ -5,6 +5,7 @@ rest-env/
 rest-env/*
 coap-env/
 coap-env/*
+pi/
 
 # Ignorer les fichiers Python compilés
 __pycache__/
