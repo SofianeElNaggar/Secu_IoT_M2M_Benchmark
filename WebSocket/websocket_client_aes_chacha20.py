@@ -11,7 +11,7 @@ import os
 HOST = "192.168.2.182"  # IP du Raspberry Pi
 PORT = 8765
 MESSAGE_COUNT = 10000
-ALGO = "CHACHA"  # "AES" ou "CHACHA"
+ALGO = "AES"  # "AES" ou "CHACHA"
 
 KEY_AES = b'0123456789abcdef'  # 16 bytes
 KEY_CHACHA = b'0123456789abcdef0123456789abcdef'  # 32 bytes

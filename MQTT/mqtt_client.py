@@ -1,4 +1,3 @@
-# mqtt_client.py (PC)
 import paho.mqtt.client as mqtt
 import time
 import psutil

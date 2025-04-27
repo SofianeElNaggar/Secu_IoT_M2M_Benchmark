@@ -1,17 +1,20 @@
 import asyncio
 import websockets
 
-async def handler(ws):
-    print("[WS-Serveur] Client connecté")
+HOST = "0.0.0.0"
+PORT = 8766  # Nouveau port
+
+async def websocket_handler(websocket, path=None):
     try:
-        async for msg in ws:
-            await ws.send("ACK")
-    except websockets.exceptions.ConnectionClosed:
-        print("[WS-Serveur] Déconnecté")
+        async for message in websocket:
+            print(f"[WebSocket] Message reçu : {message}")
+            await websocket.send(f"ACK|{message}")
+    except websockets.exceptions.ConnectionClosedError:
+        print("[WebSocket] Connexion fermée par le client.")
 
 async def main():
-    print("[WS-Serveur] Écoute sur ws://0.0.0.0:8767")
-    async with websockets.serve(handler, "0.0.0.0", 8767):
+    print(f"[WebSocket] Serveur lancé sur {HOST}:{PORT}")
+    async with websockets.serve(websocket_handler, HOST, PORT):
         await asyncio.Future()
 
 if __name__ == "__main__":

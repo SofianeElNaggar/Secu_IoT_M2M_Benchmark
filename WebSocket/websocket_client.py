@@ -7,7 +7,7 @@ import psutil
 
 HOST = "192.168.2.182"  # IP du Raspberry Pi
 PORT = 8766
-USE_TLS = True  # WSS activé
+USE_TLS = True  # WSS activé si True
 MESSAGE_COUNT = 10000
 
 cpu_usage = []
@@ -22,13 +22,10 @@ def get_system_usage():
 async def websocket_client():
     global data_sent, start_time, end_time
 
-    # Configuration TLS
+    # Configuration TLS si activé
     ssl_context = None
     if USE_TLS:
-        ssl_context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH)
-        ssl_context.check_hostname = False
-        ssl_context.verify_mode = ssl.CERT_NONE
-        ssl_context.options |= ssl.OP_NO_TLSv1 | ssl.OP_NO_TLSv1_1
+        ssl_context = ssl._create_unverified_context()
 
     scheme = "wss" if USE_TLS else "ws"
     uri = f"{scheme}://{HOST}:{PORT}"
