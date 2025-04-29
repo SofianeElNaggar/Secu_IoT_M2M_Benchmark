@@ -10,7 +10,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 # Config
 KEY_AES = b'0123456789abcdef'
 NONCE_SIZE = 12
-SERVER_URL = "http://192.168.2.182:8000/test"
+SERVER_URL = "http://192.168.2.111:8001/test"
 NUM_REQUESTS = 10000
 METRICS_FILE = "rest_client_aes_metrics.log"
 

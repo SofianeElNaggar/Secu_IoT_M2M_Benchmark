@@ -70,4 +70,4 @@ def monitor_performance():
 
 if __name__ == "__main__":
     threading.Thread(target=monitor_performance, daemon=True).start()
-    uvicorn.run(app, host="0.0.0.0", port=8002)
+    uvicorn.run(app, host="0.0.0.0", port=8001)

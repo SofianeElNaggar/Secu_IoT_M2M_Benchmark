@@ -3,11 +3,15 @@ import statistics
 import psutil
 import requests
 import threading
+import urllib3
+
+# Supprimer les warnings liés à HTTPS auto-signé
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # Config
 NUM_REQUESTS = 10000
-SERVER_URL = "https://192.168.2.182:8000/test"
-METRICS_FILE = "rest_client_metrics.log"
+SERVER_URL = "https://192.168.2.111:8003/test"
+METRICS_FILE = "rest_client_tls_metrics.log"
 
 # Monitoring
 latencies = []

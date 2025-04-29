@@ -10,7 +10,7 @@ from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305
 # ChaCha20 config
 KEY_CHACHA = b'0123456789abcdef0123456789abcdef'  # 32 bytes
 NONCE_SIZE = 12
-SERVER_URL = "http://192.168.2.182:8001/test"
+SERVER_URL = "http://192.168.2.111:8002/test"
 NUM_REQUESTS = 10000
 METRICS_FILE = "rest_client_chacha_metrics.log"
 

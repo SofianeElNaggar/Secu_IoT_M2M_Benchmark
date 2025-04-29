@@ -8,7 +8,7 @@ from aiocoap import *
 
 # Config
 NUM_REQUESTS = 10000
-SERVER_URI = "coap://192.168.2.182/test"
+SERVER_URI = "coap://192.168.2.111/test"
 METRICS_FILE = "coap_client_metrics.log"
 
 # Suivi des métriques

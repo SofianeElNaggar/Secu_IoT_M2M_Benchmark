@@ -11,7 +11,7 @@ HOST = "0.0.0.0"
 PORT = 8765
 LOG_FILE = "ws_crypto_metrics.log"
 N_MESSAGES = 10000
-algo_mode = "CHACHA"  # "AES" ou "CHACHA"
+algo_mode = "AES"  # "AES" ou "CHACHA"
 
 SECRET_KEY_AES = b'0123456789abcdef'  # 16 bytes
 SECRET_KEY_CHACHA = b'0123456789abcdef0123456789abcdef'  # 32 bytes

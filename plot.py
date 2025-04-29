@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 # Chemin vers votre fichier .log
-log_file_path = 'server_metrics.log'
+log_file_path = 'coap_chacha_client_metrics.log'
 
 # Lire les données depuis le fichier .log
 df = pd.read_csv(log_file_path)
@@ -39,7 +39,7 @@ for end_idx in end_logging_indices:
     ax2.axvline(x=df.at[end_idx, 'Time(s)'], color='red', linestyle='--', linewidth=1)
 
 # Sauvegarder les graphiques dans un fichier
-output_file_path = 'graph_CoAP.png'
+output_file_path = 'client_graph_CoAP_chacha20.png'
 plt.tight_layout()
 plt.savefig(output_file_path)
 
